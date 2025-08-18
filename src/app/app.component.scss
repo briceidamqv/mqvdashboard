@@ -1,5 +1,156 @@
-* {
-  margin: 0;
+/* Estilo global para el componente */
+:host {
+  display: flex;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout general de la aplicación */
+.app-layout {
+  height: 100vh;
+}
+
+/* Estilo por defecto para el enlace de "Generar Reportes" */
+.nz-menu-item a {
+  color: white; /* Para que el texto sea blanco */
+}
+
+/* Estilo cuando el enlace esté activo */
+.active-link a {
+  background-color: #00bcd4; /* Celeste */
+  color: white;
+}
+
+
+/* Estilo para la barra lateral (menú) */
+.menu-sidebar {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  box-shadow: 2px 0 6px rgba(0,21,41,.35);
+}
+
+/* Estilo para los enlaces dentro del menú */
+li.nz-menu-item a {
+  color: white !important; /* Texto blanco por defecto */
+  text-decoration: none; /* Eliminar subrayado por defecto */
+}
+
+/* Estilo cuando el enlace es presionado (clic) */
+li.nz-menu-item a:active {
+  color: #1890ff !important; /* Color celeste al hacer clic */
+  text-decoration: underline; /* Subrayado al hacer clic */
+}
+
+/* Estilo cuando el mouse pasa sobre el enlace */
+li.nz-menu-item a:hover {
+  color: #1890ff !important; /* Color celeste al pasar el cursor */
+  text-decoration: underline; /* Subrayado al pasar el cursor */
+}
+
+/* Usando ::ng-deep para asegurar que se aplique a los componentes de ng-zorro */
+::ng-deep li.nz-menu-item a {
+  color: white !important; /* Texto blanco */
+  text-decoration: none; /* Eliminar subrayado por defecto */
+}
+
+::ng-deep li.nz-menu-item a:active {
+  color: #1890ff !important; /* Celeste cuando se hace clic */
+  text-decoration: underline; /* Subrayado cuando se hace clic */
+}
+
+::ng-deep li.nz-menu-item a:hover {
+  color: #1890ff !important; /* Celeste cuando el mouse pasa sobre el enlace */
+  text-decoration: underline; /* Subrayado cuando el mouse pasa sobre el enlace */
+}
+
+/* Estilo para la cabecera */
+.header-trigger {
+  height: 64px;
+  padding: 20px 24px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all .3s,padding 0s;
+}
+
+.trigger:hover {
+  color: #1890ff;
+}
+
+/* Estilo para el logo de la barra lateral */
+.sidebar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo-img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: height 0.3s ease;
+  }
+
+  .logo-title {
+    margin-top: 8px;
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+}
+
+/* Estilo para las imágenes del logo en la barra lateral */
+.sidebar-logo img {
+  display: inline-block;
+  height: 32px;
+  width: 32px;
+  vertical-align: middle;
+}
+
+.sidebar-logo h1 {
+  display: inline-block;
+  margin: 0 0 0 20px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
+  vertical-align: middle;
+}
+
+/* Estilo para el encabezado */
+nz-header {
   padding: 0;
-  box-sizing: border-box;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Estilo para la cabecera superior */
+.app-header {
+  position: relative;
+  height: 64px;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+}
+
+/* Estilo para el contenido principal */
+nz-content {
+  margin: 24px;
+}
+
+.inner-content {
+  padding: 24px;
+  background: #fff;
+  height: 100%;
 }

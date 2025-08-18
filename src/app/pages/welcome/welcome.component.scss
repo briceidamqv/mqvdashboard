@@ -1,0 +1,437 @@
+body {
+  background-color: #0a1122; // Fondo general oscuro
+  font-family: 'Inter', 'Roboto', sans-serif;
+  color: #e0e0e0;
+}
+
+.dashboard-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* 🎯 KPI CARDS */
+.kpi-card-dark {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  /* Fondo degradado */
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  /* Sombra más sutil */
+  transition: transform 0.3s ease;
+  margin-bottom: 20px;
+  height: 150px;
+  width: 100%;
+  position: relative;
+}
+
+.kpi-card-dark:hover {
+  transform: translateY(-6px);
+  /* Suaviza el hover */
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.3);
+  /* Aumenta la sombra al hacer hover */
+}
+
+/* Icono */
+.kpi-icon-dark {
+  background-color: #1e293b;
+  border-radius: 50%;
+  padding: 16px;
+  font-size: 28px;
+  color: #3bc9f5;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Estilo para el color del porcentaje */
+.kpiCards .percent {
+  font-size: 18px;
+  /* Aumentamos el tamaño del porcentaje */
+  font-weight: bold;
+  margin-left: 8px;
+  /* Espaciado entre el valor y el porcentaje */
+}
+
+.kpiCards .percent.green {
+  color: green;
+}
+
+.kpiCards .percent.red {
+  color: red;
+}
+
+.kpiCards .percent.gray {
+  color: gray;
+}
+
+/* Hover en el icono */
+.kpi-icon-dark:hover {
+  background-color: #3bc9f5;
+  /* Cambio de color en hover */
+  color: #1e293b;
+}
+
+/* Info */
+.kpi-info-dark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kpi-title-dark {
+  font-size: 16px;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.kpi-value-dark {
+  display: flex;
+  align-items: baseline;
+  /* Alinea el valor con el porcentaje */
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+.kpi-value-dark .value {
+  font-weight: bold;
+  /* Aseguramos que el valor del número tenga más peso */
+}
+
+.kpi-description-dark {
+  font-size: 12px;
+  color: #b0b0b0;
+  margin-top: 8px;
+}
+
+
+.kpi-card {
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+.kpi-card .title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.kpi-card .value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.kpi-card .progress {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.kpi-value-dark {
+  display: inline-block;
+  font-size: 20px;
+}
+
+.kpi-incremento {
+  display: inline-block;
+  margin-left: 70px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+.kpi-incremento .green {
+  font-weight: bold;
+  color: #73d641;
+}
+
+.kpi-incremento .red {
+  font-weight: bold;
+  color: #c21c1c;
+}
+
+
+
+
+.kpi-card .neutral {
+  color: gray;
+}
+
+.kpi-description-dark .green {
+  color: #46aa14;
+}
+
+.kpi-description-dark .red {
+  color: #c21c1c;
+}
+
+
+
+/* 📊 Progress Circle */
+::ng-deep .ant-progress-circle .ant-progress-text {
+  color: #3bc9f5 !important;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Ajuste de la visualización de gráficos */
+canvas {
+  display: block;
+  width: 100%;
+  height: 250px !important;
+  margin: auto;
+}
+
+
+.grafico-canvas {
+  width: 100% !important;
+  /* Ensures the chart stretches to full width */
+  height: 300px !important;
+  /* Adjust this height as needed */
+}
+
+/* Alineación y estilo de la tabla */
+.text-center {
+  text-align: center;
+}
+
+/* Estilo del mensaje de error */
+.mensaje-error {
+  color: #f44336;
+  /* Rojo */
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-top: 20px;
+  text-align: center;
+}
+
+//* Personalización del card */
+.nz-card {
+  background-color: #1e293b;
+  /* Color más oscuro para el card */
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Estilo de las celdas */
+nz-table th {
+  background-color: #006f9b;
+  color: #ffffffc4;
+  font-weight: bold;
+  font-size: 0.9em;
+  padding: 8px;
+}
+
+nz-table td {
+  background-color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9em;
+  border-bottom: 1px solid #ffffffc4;
+  padding: 8px;
+}
+
+/* Hover sobre las filas */
+nz-table tr:hover {
+  background-color: #00aaff;
+  /* Celeste al pasar el mouse */
+}
+
+nz-select {
+  margin-bottom: 20px;
+}
+
+nz-option {
+  font-size: 1em;
+}
+
+
+
+.grafico-mensual-container,
+.grafico-semanal-container,
+.grafico-tipo-container {
+  background: #0a1122;
+  border-radius: 12px;
+  padding: 24px 16px 40px 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.grafico-mensual-canvas,
+.grafico-semanal-canvas,
+.grafico-tipo-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Selector de Año */
+.selector-anio,
+.selector-semanal {
+  text-align: right;
+  margin-bottom: 10px;
+
+  nz-select {
+    width: 160px;
+    background-color: #1c2a3a;
+    color: white;
+
+    .ant-select-selector {
+      background-color: #1c2a3a !important;
+      color: white !important;
+      border-color: #00b8f4;
+    }
+  }
+}
+
+
+
+/* Subtítulos */
+.subtitulo-dashboard {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+::ng-deep .ant-card-head-title {
+  color: #ffffff !important; // Blanco brillante
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 🧱 CARDS */
+nz-card {
+  background-color: #0f172a !important;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+  color: #f0f0f0;
+
+  .ant-card-head-title {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
+/* 🧩 SELECTS GLOBAL */
+::ng-deep .ant-select-selector,
+::ng-deep .ant-select-selection-item {
+  color: #ffffff !important;
+  background-color: #1976d2 !important;
+  border-color: #1e88e5 !important;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Hover: cuando el usuario pasa el ratón por encima */
+::ng-deep .ant-select-selector:hover {
+  border-color: #42a5f5 !important;
+  background-color: #1976d2 !important;
+}
+
+/* Foco: cuando el selector está enfocado */
+::ng-deep .ant-select-selector:focus {
+  border-color: #42a5f5 !important;
+  box-shadow: 0 0 10px rgba(66, 165, 245, 0.4);
+  background-color: #1976d2 !important;
+}
+
+/* Opciones dentro del selector */
+::ng-deep .ant-select-item-option {
+  padding: 10px;
+  background-color: #1976d2;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover sobre las opciones dentro del selector */
+::ng-deep .ant-select-item-option:hover {
+  background-color: #42a5f5;
+  color: white;
+}
+
+/* Flechita del selector */
+::ng-deep .ant-select-arrow {
+  color: white !important;
+  /* Flecha azul brillante */
+  font-size: 18px;
+  /* Tamaño mayor para una flecha más visible */
+}
+
+
+
+/* 📐 REUTILIZABLES */
+.azul-mqv {
+  color: #009fe3;
+  font-weight: 600;
+}
+
+.kpi-celeste {
+  color: #00b8f4;
+}
+
+/* TÍTULOS DE GRÁFICOS */
+.card-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+}
+
+/* Botón de "Generar Reporte PDF" */
+.generar-reporte-btn {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.generar-reporte-btn:hover {
+  background-color: #0097a7;
+}
+
+.button-container {
+  margin-top: 30px;
+}
+
+/* Proveedores por Tipo */
+.proveedores-por-tipo-section {
+  margin-top: 40px;
+}
+
+.seccion-tipo-servicio {
+  display: flex;
+  gap: 20px;
+}
+
+.proveedores-por-tipo-container {
+  background: #0a1122;
+  border-radius: 12px;
+  padding: 24px 16px 40px 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.proveedores-por-tipo-canvas {
+  width: 100%;
+  height: 100%;
+}

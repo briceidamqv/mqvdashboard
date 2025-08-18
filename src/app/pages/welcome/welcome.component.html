@@ -1,0 +1,185 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+
+
+
+<div class="dashboard-grid">
+  <div style="margin-top: 40px; text-align: center; font-size: 24px;">
+    <div style="font-size: 20px; padding: 16px 32px; border-radius: 8px; height: 50px;">
+      Reporte
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center;">
+  </div>
+  <!-- 📊 Tarjetas de resumen -->
+  <nz-row [nzGutter]="16">
+    <nz-col [nzSpan]="6" *ngFor="let card of kpiCards">
+      <div class="kpi-card-dark">
+        <div class="kpi-icon-dark">
+          <i class="bi" [ngClass]="card.icon"></i>
+        </div>
+        <nz-progress *ngIf="card.mostrarGrafico" [nzPercent]="card.percent" [nzStrokeColor]="card.color" nzType="circle"
+          [nzWidth]="70" nzStrokeLinecap="round" [nzFormat]="formatPorcentaje">
+        </nz-progress>
+        <div class="kpi-info-dark">
+          <div class="kpi-title-dark">{{ card.titulo }}</div>
+          <div class="kpi-value-dark">
+            <!-- Mostrar el total -->
+            {{ card.titulo === 'Monto Total Proveedor S/' ? ('S/ ' + (card.valor | number:'1.0-0')) : card.valor }}
+            <div class="kpi-incremento">
+              <span [ngClass]="{'green': card.percent >= 0, 'red': card.percent < 0}">
+                {{ card.incremento }}
+              </span>
+            </div>
+          </div>
+          <div class="kpi-description-dark">
+            <span [ngClass]="{'green': card.percent >= 0, 'red': card.percent < 0}">
+              {{ card.descripcion }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </nz-col>
+
+
+
+
+
+    <nz-card>
+      <!-- 📊 Atenciones de las ultimas 4 semanas -POR MES  -->
+      <div class="ventas-mensuales-section">
+        <nz-row [nzGutter]="16" class="seccion-mensual-ranking">
+
+          <!-- 📆 Atenciones Mensuales -->
+          <nz-col [nzSpan]="12">
+            <nz-card [nzTitle]="'📆 Atenciones Mensuales (' + anioSeleccionado2 + ')'">
+              <!-- Gráfico de Barras -->
+              <div class="grafico-mensual-container">
+                <!-- Selector de Año -->
+                <div class="selector-anio">
+                  <nz-select [(ngModel)]="anioSeleccionado2" (ngModelChange)="actualizarChartPorAnio(anioSeleccionado2)"
+                    nzSize="small">
+                    <nz-option *ngFor="let anio of aniosDisponibles" [nzValue]="anio" [nzLabel]="anio"></nz-option>
+                  </nz-select>
+
+                </div>
+                <canvas id="chartMensual" class="grafico-mensual-canvas"></canvas>
+              </div>
+
+              <!-- ✅ Leyenda debajo del gráfico -->
+              <div style="margin-top: 12px; text-align: center; color: #ffffff; font-weight: bold;">
+                Atenciones en {{ anioSeleccionado2 }}
+              </div>
+
+            </nz-card>
+          </nz-col>
+
+          <!-- 📊 Atenciones por Semana -- es decirse escoja el mes y muestres cada semana-->
+          <nz-col [nzSpan]="12">
+            <nz-card [nzTitle]="'📆 Atenciones Semanales ' + anioSeleccionado + ', mes  (' + mesSeleccionado + ')📊'">
+              <!-- Gráfico de Barras -->
+              <div class="grafico-semanal-container" style="margin-top: 24px;">
+
+                <div class="titulo-barra-semanal"
+                  style="display: flex; justify-content: space-between; align-items: center;">
+                  <!-- Selectores separados por año y mes SEMANA-->
+                  <div style="display: flex; gap: 12px;">
+                    <!-- Selector de Año -->
+                    <nz-select [(ngModel)]="anioSeleccionado" style="width: 120px;" nzSize="small"
+                      (ngModelChange)="actualizarGraficoPorMes()">
+                      <nz-option *ngFor="let anio of aniosDisponibles" [nzValue]="anio" [nzLabel]="anio"></nz-option>
+                    </nz-select>
+
+                    <!-- Selector de Mes -->
+                    <nz-select [(ngModel)]="mesSeleccionado" style="width: 140px;" nzSize="small"
+                      (ngModelChange)="actualizarGraficoPorMes()">
+                      <nz-option *ngFor="let mes of mesesDisponibles" [nzValue]="mes.value"
+                        [nzLabel]="mes.label"></nz-option>
+                    </nz-select>
+                  </div>
+                </div>
+
+
+                <canvas id="chartAtencionesPorMes" class="grafico-semanal-canvas"></canvas>
+              </div>
+
+              <!-- ✅ Leyenda debajo del gráfico -->
+              <div style="margin-top: 12px; text-align: center; color: #ffffff; font-weight: bold;">
+                Total: {{ totalAtencionesPorMes }} atenciones en {{ obtenerNombreMes(mesSeleccionado) }}
+              </div>
+            </nz-card>
+          </nz-col>
+
+        </nz-row>
+      </div>
+
+
+      <!-- 📊 Sección: Atenciones Mensuales POR AÑO y Ranking -->
+      <div class="ventas-mensuales-section">
+        <nz-row [nzGutter]="32" class="seccion-mensual-ranking">
+
+          <!-- 📊 Atenciones Últimas 4  Semanas  y 4 meses-->
+          <nz-col [nzSpan]="12">
+            <nz-card>
+              <div class="titulo-barra-semanal"
+                style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="subtitulo-dashboard" style="margin: 0;">
+                  📊 Atenciones
+                  <!-- Cambiar el título dinámicamente dependiendo de la selección -->
+                  <span *ngIf="filtroSemanal === 'ultimas4'">Últimas Semanas</span>
+                  <span *ngIf="filtroSemanal === 'ultimos4Meses'">Últimos 4 Meses</span>
+                </h3>
+
+                <!-- Selector interactivo -->
+                <nz-select [(ngModel)]="filtroSemanal" style="width: 200px;" nzSize="small"
+                  (ngModelChange)="actualizarFiltroSemanal()">
+                  <nz-option [nzValue]="'ultimas4'" [nzLabel]="'Últimas 4 semanas'"></nz-option>
+                  <nz-option [nzValue]="'ultimos4Meses'" [nzLabel]="'Últimos 4 meses'"></nz-option>
+                </nz-select>
+              </div>
+
+              <!-- Gráfico de barras o línea -->
+              <div class="grafico-semanal-container" style="margin-top: 24px;">
+                <!-- Mostrar gráfico de las últimas 4 semanas solo si se selecciona 'ultimas4' -->
+                <canvas *ngIf="filtroSemanal === 'ultimas4'" id="chartAtenciones1"
+                  class="grafico-semanal-canvas"></canvas>
+
+                <!-- Mostrar gráfico de los últimos 4 meses solo si se selecciona 'ultimos4Meses' -->
+                <canvas *ngIf="filtroSemanal === 'ultimos4Meses'" id="chartAtencionesUltimos4Meses"
+                  class="grafico-semanal-canvas"></canvas>
+              </div>
+            </nz-card>
+          </nz-col>
+
+          <!-- 🏆 Ranking de Atenciones POR MEJORES TEMPORADAS DEL AÑO -->
+          <nz-col [nzSpan]="12">
+            <nz-card>
+              <div class="titulo-barra-semanal"
+                style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="subtitulo-dashboard" style="margin: 0;">
+                  📊 Mejores Temporadas por Atenciones Mensuales
+                </h3>
+
+                <!-- Selector de Año -->
+                <nz-select [(ngModel)]="anioSeleccionado" nzSize="small"
+                  (ngModelChange)="actualizarGraficoPorAnio(anioSeleccionado)">
+                  <nz-option *ngFor="let anio of aniosDisponibles" [nzValue]="anio" [nzLabel]="anio"></nz-option>
+                </nz-select>
+              </div>
+
+              <!-- Gráfico de atenciones según temporada -->
+              <div class="grafico-semanal-container" style="margin-top: 24px;">
+                <canvas id="chartAtencionesPorTemporada" class="grafico-semanal-canvas" width="500"
+                  height="300"></canvas>
+              </div>
+            </nz-card>
+          </nz-col>
+
+        </nz-row>
+      </div>
+    </nz-card>
+
+  </nz-row>
+
+</div>
